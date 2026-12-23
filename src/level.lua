@@ -195,7 +195,8 @@ function love.update(dt)
     updateBackground(dt)
     
     -- Spawn new objects
-    if love.math.random(1, 100) <= 1 then
+    -- Scale the chance with dt so the spawn rate is the same at any frame rate
+    if love.math.random() < SPAWNS_PER_SECOND * dt then
       spawnRandomObject()
     end
     
