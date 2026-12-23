@@ -24,10 +24,11 @@ local function startGame()
 end
 
 function Input:keyPressed(key)
+    -- Lane changes only count while skiing, so none are saved up for the next run
     if key == "up" or key == "w" then
-        inputState.keyPressed.up = true
+        inputState.keyPressed.up = isRunning
     elseif key == "down" or key == "s" then
-        inputState.keyPressed.down = true
+        inputState.keyPressed.down = isRunning
 
     elseif key == controls.toggle_fullscreen then
         Graphics:toggleFullscreen()
@@ -40,9 +41,9 @@ end
 
 function Input:gamepadButtonPressed(button)
     if button == "dpup" then
-        inputState.gamepadButtonPressed.dpadUp = true
+        inputState.gamepadButtonPressed.dpadUp = isRunning
     elseif button == "dpdown" then
-        inputState.gamepadButtonPressed.dpadDown = true
+        inputState.gamepadButtonPressed.dpadDown = isRunning
     
     elseif button == "start" then
         startGame()
