@@ -14,11 +14,7 @@ end
 function Graphics:toggleFullscreen()
   local isFullscreen = not love.window.getFullscreen()
   love.window.setFullscreen(isFullscreen, "desktop")
-end
-
-function Graphics:toggleMouseVisibility()
-  local state = not love.mouse.isVisible()
-  love.mouse.setVisible(state)
+  love.mouse.setVisible(not isFullscreen)
 end
 
 local function initFont()
@@ -155,9 +151,11 @@ local function drawGUI(controls)
     -- Show info centered on the screen
     local instructions = {
       string.format("Press %s to start skiing", string.upper(controls.start)),
-      string.format("%s toggles fullscreen", string.upper(controls.toggle_fullscreen)),
-      string.format("%s quits the game", string.upper(controls.quit))
+      string.format("%s toggles fullscreen", string.upper(controls.toggle_fullscreen))
     }
+    if love.system.getOS() ~= "Web" then
+      table.insert(instructions, string.format("%s quits the game", string.upper(controls.quit)))
+    end
     
     local font_height = fonts.instructions:getHeight()
     
@@ -185,11 +183,7 @@ local function getScale()
   local scaleX = love.graphics.getWidth() / GAME_WIDTH
   local scaleY = love.graphics.getHeight() / GAME_HEIGHT
   
-  if scaleY < 1 and scaleY < scaleX then
-    return scaleY
-  else
-    return scaleX
-  end
+  return math.min(scaleX, scaleY)
 end
 
 local function getMarginY(scale)

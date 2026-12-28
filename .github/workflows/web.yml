@@ -1,0 +1,50 @@
+name: Web
+
+on:
+  push:
+    branches: [master]
+    paths: &paths
+      - .github/workflows/web.yml
+      - assets/**
+      - src/**
+      - web/**
+      - conf.lua
+      - main.lua
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Get butler, the itch.io upload tool
+        run: |
+          curl -fL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          butler/butler -V
+
+      - name: Publish to itch.io
+        if: github.ref == 'refs/heads/master'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: butler/butler push --if-changed --userversion "${GITHUB_SHA::7}" web/dist happystinson/downhill-willy:web

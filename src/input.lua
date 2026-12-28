@@ -32,7 +32,6 @@ function Input:keyPressed(key)
 
     elseif key == controls.toggle_fullscreen then
         Graphics:toggleFullscreen()
-        Graphics:toggleMouseVisibility()
 
     elseif key == controls.start then
         startGame()
