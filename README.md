@@ -48,6 +48,10 @@ This 2D game was made by [Rasmus Nordling](https://github.com/happystinson) and 
 
 The [web](web/README.md) folder builds the same Lua code as a web page.
 
+## Build a release
+
+The [release](release/README.md) folder builds the downloads for macOS and Windows.
+
 ## Downloads
 
 Check the [releases](https://github.com/HappyStinson/downhill-willy/releases) tab for this repo or view the game at [itch.io](https://rasmusnordling.itch.io/downhill-willy).
