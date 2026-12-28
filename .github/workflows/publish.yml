@@ -1,0 +1,67 @@
+name: Publish downloads
+
+# Uploads the files of a GitHub release to itch.io when the release is published.
+# A pull request only shows what would be uploaded, with the files of the latest release.
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of a published release, such as v0.2.0
+        required: true
+  pull_request:
+    paths:
+      - .github/workflows/publish.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.event_name }}
+
+jobs:
+  itch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the files of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          # Without a tag, this is the latest release
+          release=$(gh release view ${TAG:+"$TAG"} --json tagName,isDraft)
+          if [ "$(jq .isDraft <<< "$release")" = true ]; then
+            echo "::error::Publish the release on GitHub first"
+            exit 1
+          fi
+          tag=$(jq -r .tagName <<< "$release")
+          echo "VERSION=${tag#v}" >> "$GITHUB_ENV"
+
+          mkdir -p files/love
+          gh release download "$tag" --dir files --pattern Downhill-Willy-macos.zip --pattern Downhill-Willy-win64.zip
+          gh release download "$tag" --dir files/love --pattern Downhill-Willy.love
+
+      - name: Get butler, the itch.io upload tool
+        run: |
+          curl -fL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          butler/butler -V
+
+      - name: Show what would be uploaded
+        if: github.event_name == 'pull_request'
+        run: |
+          butler/butler push --dry-run files/Downhill-Willy-macos.zip happystinson/downhill-willy:osx
+          butler/butler push --dry-run files/Downhill-Willy-win64.zip happystinson/downhill-willy:windows
+          butler/butler push --dry-run files/love happystinson/downhill-willy:love
+
+      - name: Publish to itch.io
+        if: github.event_name != 'pull_request'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          butler/butler push --if-changed --userversion "$VERSION" files/Downhill-Willy-macos.zip happystinson/downhill-willy:osx
+          butler/butler push --if-changed --userversion "$VERSION" files/Downhill-Willy-win64.zip happystinson/downhill-willy:windows
+          butler/butler push --if-changed --userversion "$VERSION" files/love happystinson/downhill-willy:love
