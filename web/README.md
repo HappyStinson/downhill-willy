@@ -1,0 +1,45 @@
+# Downhill Willy on the web
+
+Runs the same Lua code as the desktop game in the browser. LÖVE is not included: `src/love/` is a small replacement for the parts of the `love` API that the game uses, written in TypeScript. The Lua code runs in [wasmoon](https://github.com/ceifa/wasmoon) (Lua 5.4 compiled to WebAssembly).
+
+## Commands
+
+Run these in this folder. They need [Node.js](https://nodejs.org/) 22 or later.
+
+```sh
+npm install
+npm run dev      # play while developing, reloads when a Lua file changes
+npm run build    # static files in dist/
+npm run preview  # play the finished build
+```
+
+`dist/` works on any static host. For itch.io, zip the contents of `dist/` and upload it as an HTML project. It has to be served by a web server, so opening `index.html` from disk doesn't work.
+
+## How it fits together
+
+| File | What it does |
+| --- | --- |
+| `src/main.ts` | Lists the Lua files and assets of this game |
+| `src/love/index.ts` | Loads everything, starts Lua and runs the game loop |
+| `src/love/prelude.lua` | Builds the global `love` table in Lua |
+| `src/love/graphics.ts` | `love.graphics` on a 2D canvas |
+| `src/love/audio.ts` | `love.audio` with Web Audio |
+| `src/love/input.ts` | Keyboard and gamepad |
+
+Nothing in `src/love/` knows about Willy. For another game, copy the folder, change `src/main.ts` and add the functions that are missing. A missing function stops the game with a message such as `love.graphics.circle is not implemented in web/src/love`.
+
+## Differences from LÖVE
+
+- Lua 5.4 instead of LuaJIT (5.1). `tostring(10 / 2)` is `5.0`, and `setfenv`, `bit` and `ffi` don't exist.
+- `love.graphics.setColor` colours text and shapes. Images only use the alpha.
+- Fullscreen can only start from a key press, so the game starts in the page.
+- `love.event.quit` does nothing.
+- The game pauses when the tab is hidden, and a time step is never longer than 0.1 s.
+
+## Sound
+
+`audio/` has Ogg Vorbis copies of `../assets/audio/*.wav`, 2 MB instead of 40 MB. Safari needs version 18.4 on macOS 15.4 or later to play them. To convert a changed or new sound:
+
+```sh
+ffmpeg -i ../assets/audio/fanfare.wav -map 0:a -map_metadata -1 -ar 48000 -c:a libvorbis -q:a 4 audio/fanfare.ogg
+```
