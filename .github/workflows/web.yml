@@ -2,7 +2,7 @@ name: Web
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths: &paths
       - .github/workflows/web.yml
       - assets/**
@@ -44,7 +44,7 @@ jobs:
           butler/butler -V
 
       - name: Publish to itch.io
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: butler/butler push --if-changed --userversion "${GITHUB_SHA::7}" web/dist happystinson/downhill-willy:web

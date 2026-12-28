@@ -17,7 +17,7 @@ npm run preview  # play the finished build
 
 ## Publishing
 
-Every change to the game on `master` is built and uploaded to [itch.io](https://happystinson.itch.io/downhill-willy) by `.github/workflows/web.yml`. It needs an [itch.io API key](https://itch.io/user/settings/api-keys) in the repository secret `BUTLER_API_KEY`.
+Every change to the game on `main` is built and uploaded to [itch.io](https://happystinson.itch.io/downhill-willy) by `.github/workflows/web.yml`. It needs an [itch.io API key](https://itch.io/user/settings/api-keys) in the repository secret `BUTLER_API_KEY`.
 
 ## How it fits together
 
