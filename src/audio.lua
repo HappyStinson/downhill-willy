@@ -1,7 +1,7 @@
 audio = {}
 
 local function audioFilename(filename)
-  return string.format("assets/audio/%s.wav", filename)
+  return string.format("assets/audio/%s.ogg", filename)
 end
 
 local function createAudioStream(filename, isLooping)

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The app icon, drawn after assets/player_idle.png. The other icon files are made from this one. -->
+  <defs>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1565c0"/>
+      <stop offset="1" stop-color="#4f9be6"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#sky)"/>
+    <path d="M100 560 L250 380 L330 450 L480 300 L640 470 L760 370 L924 540 V800 L100 610 Z" fill="#dce6f0"/>
+    <path d="M560 722 L700 520 L745 600 L805 450 L860 570 L924 470 V810 Z" fill="#3f6b1f"/>
+    <path d="M100 612 L924 806 V924 H100 Z" fill="#f4f3f0"/>
+    <path d="M100 612 L924 806 V832 L100 638 Z" fill="#d6d4cf"/>
+  </g>
+
+  <!-- Willy, in the coordinates of player_idle.png enlarged to a height of 900 -->
+  <g transform="translate(140 140) scale(.79)" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#8a3c08" stroke-width="22">
+      <path d="M196 642 L735 803 L757 799"/>
+    </g>
+    <path d="M282 5 C310 40 340 55 400 52 C440 55 455 80 462 110 L425 105 C400 90 370 85 340 70 C310 50 285 25 282 5 Z" fill="#c40000"/>
+
+    <!-- Body, belly and flipper -->
+    <path d="M190 380 C190 200 330 82 540 82 C690 90 750 125 780 190 C800 235 812 300 808 350
+             C803 395 790 415 770 425 C740 440 690 460 640 462 C600 460 580 435 548 405
+             C510 372 470 362 420 374 C370 388 335 430 332 500 C335 570 370 640 415 700
+             C440 680 520 680 620 743 L550 752 L600 808 C520 805 455 780 432 735
+             C330 660 190 540 190 380 Z" fill="#474742"/>
+    <path d="M318 500 C312 400 345 335 400 318 L455 308 C560 295 620 335 716 442 C690 455 665 462 640 462
+             C600 460 580 435 548 405 C510 372 470 362 420 374 C370 388 335 430 332 500 Z" fill="#a3a19b"/>
+    <path d="M370 288 L438 262 L450 300 L468 356 L415 325 Z" fill="#3a3a36"/>
+
+    <!-- Goggles -->
+    <path d="M508 86 L672 222" fill="none" stroke="#8b8983" stroke-width="28" stroke-linecap="butt"/>
+    <path d="M700 214 L806 284 V328 L780 292 L748 294 L684 262 C668 246 674 214 700 214 Z"
+          fill="#8fd6c4" stroke="#0b0b0b" stroke-width="16"/>
+
+    <!-- Scarf -->
+    <path d="M416 100 C430 80 452 88 460 110 L548 406 L486 376 Z" fill="#c40000"/>
+
+    <!-- Poles and the front ski -->
+    <g fill="none" stroke="#8a3c08">
+      <path d="M182 725 L715 886 L742 882" stroke-width="22"/>
+      <path d="M476 376 L525 688 M435 345 V876" stroke-width="13"/>
+    </g>
+    <g fill="#f50d0d">
+      <path d="M435 880 C400 858 398 822 420 820 Q431 820 435 832 Q439 820 450 820 C472 822 470 858 435 880 Z"/>
+      <path d="M435 880 C400 858 398 822 420 820 Q431 820 435 832 Q439 820 450 820 C472 822 470 858 435 880 Z" transform="translate(86 -188)"/>
+    </g>
+  </g>
+</svg>

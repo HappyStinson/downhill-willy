@@ -1,0 +1,13 @@
+{
+  "name": "downhill-willy-release",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "window-icon": "node window-icon.mjs"
+  },
+  "dependencies": {
+    "resedit": "^2.0.3",
+    "sharp": "^0.34.4"
+  }
+}
