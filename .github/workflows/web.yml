@@ -37,8 +37,12 @@ jobs:
           npm run build
 
       - name: Get butler, the itch.io upload tool
+        env:
+          VERSION: 15.32.0
+          SHA256: 2335971394ef6596f95ded0833e85ee28755e13761716ef4c91d6b11f69162f5
         run: |
-          curl -fL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          curl -fL -o butler.zip "https://broth.itch.zone/butler/linux-amd64/$VERSION/archive/default"
+          echo "$SHA256  butler.zip" | sha256sum --check
           unzip -q butler.zip -d butler
           chmod +x butler/butler
           butler/butler -V
