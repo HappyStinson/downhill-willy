@@ -13,7 +13,11 @@ npm run build    # static files in dist/
 npm run preview  # play the finished build
 ```
 
-`dist/` works on any static host. For itch.io, zip the contents of `dist/` and upload it as an HTML project. It has to be served by a web server, so opening `index.html` from disk doesn't work.
+`dist/` works on any static host. It has to be served by a web server, so opening `index.html` from disk doesn't work.
+
+## Publishing
+
+Every change to the game on `master` is built and uploaded to [itch.io](https://happystinson.itch.io/downhill-willy) by `.github/workflows/web.yml`. It needs an [itch.io API key](https://itch.io/user/settings/api-keys) in the repository secret `BUTLER_API_KEY`.
 
 ## How it fits together
 
