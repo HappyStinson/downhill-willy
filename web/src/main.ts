@@ -7,19 +7,13 @@ const lua = import.meta.glob<string>(['../../main.lua', '../../conf.lua', '../..
   eager: true,
 })
 const assets = import.meta.glob<string>(
-  ['../../assets/*.{png,otf}', '!../../assets/guide.png'],
+  ['../../assets/**/*.{png,otf,ogg}', '!../../assets/{guide,icon}.png'],
   { query: '?url', import: 'default', eager: true },
 )
-// Compressed copies of assets/audio/*.wav, which are 40 MB
-const audio = import.meta.glob<string>('../audio/*.ogg', {
-  query: '?url',
-  import: 'default',
-  eager: true,
-})
 
 /** Rename the keys from paths relative to this file to the paths the Lua code uses. */
-function gamePaths(files: Record<string, string>, rename: (path: string) => string) {
-  return Object.fromEntries(Object.entries(files).map(([path, value]) => [rename(path), value]))
+function gamePaths(files: Record<string, string>) {
+  return Object.fromEntries(Object.entries(files).map(([path, value]) => [path.replace('../../', ''), value]))
 }
 
 const canvas = document.querySelector('canvas')!
@@ -32,10 +26,7 @@ function showError(error: unknown) {
 
 runLove({
   canvas,
-  lua: gamePaths(lua, (path) => path.replace('../../', '')),
-  assets: {
-    ...gamePaths(assets, (path) => path.replace('../../', '')),
-    ...gamePaths(audio, (path) => path.replace('../', 'assets/').replace('.ogg', '.wav')),
-  },
+  lua: gamePaths(lua),
+  assets: gamePaths(assets),
   onError: showError,
 }).then(() => (message.textContent = ''), showError)
