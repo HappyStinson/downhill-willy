@@ -3,7 +3,7 @@
 
 love = {}
 
-for _, name in ipairs({ "audio", "event", "graphics", "joystick", "math", "mouse", "system", "window" }) do
+for _, name in ipairs({ "audio", "event", "filesystem", "graphics", "joystick", "math", "mouse", "system", "window" }) do
   local functions = {}
   -- pairs() doesn't work on TypeScript objects in wasmoon 1.16
   for _, key in ipairs(host.keys(host[name])) do
@@ -36,6 +36,7 @@ if package.searchpath("conf", package.path) then
   local config = { window = {}, modules = {}, audio = {} }
   if love.conf then love.conf(config) end
   if config.title then host.setTitle(config.title) end
+  if config.identity then host.setIdentity(config.identity) end
 end
 
 require "main"

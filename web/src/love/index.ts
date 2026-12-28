@@ -1,6 +1,7 @@
 import { LuaFactory } from 'wasmoon'
 import luaWasmUrl from 'wasmoon/dist/glue.wasm?url'
 import { createAudio } from './audio'
+import { createFilesystem } from './filesystem'
 import { createGraphics } from './graphics'
 import { createGamepadPoller, joystick, listenToKeyboard } from './input'
 import prelude from './prelude.lua?raw'
@@ -80,18 +81,22 @@ export async function runLove({ canvas, lua, assets, onError }: Game) {
   const { images, fonts, sounds } = await loadAssets(assets, audioContext)
   const graphics = createGraphics(canvas, images, fonts)
 
+  const filesystem = createFilesystem()
+
   const factory = new LuaFactory(luaWasmUrl)
   for (const [path, source] of Object.entries(lua)) await factory.mountFile(`/game/${path}`, source)
   const engine = await factory.createEngine()
   engine.global.set('host', {
     audio: createAudio(audioContext, sounds),
     event: { quit() {} }, // There is nothing to quit to on a web page
+    filesystem: filesystem.api,
     graphics: graphics.api,
     joystick,
     math: { random },
     system: { getOS: () => 'Web' },
     ...createWindow(canvas),
     keys: (object: object) => Object.keys(object),
+    setIdentity: filesystem.setIdentity,
     setTitle: (title: string) => (document.title = title),
   })
 
@@ -109,6 +114,8 @@ export async function runLove({ canvas, lua, assets, onError }: Game) {
   }
 
   listenToKeyboard(call)
+  // The closest thing to quitting: the tab is closed or shows another page
+  addEventListener('pagehide', () => call('quit'))
   const pollGamepads = createGamepadPoller(call)
 
   let previous = performance.now()

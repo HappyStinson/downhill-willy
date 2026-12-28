@@ -1,6 +1,7 @@
 require 'src.whale'
 require 'src.constants'
 local audio = require 'src.audio'
+local HighScore = require 'src.highscore'
 Graphics = require 'src.graphics'
 
 level = {}
@@ -75,7 +76,7 @@ function level.load()
   
   -- Keep track of current and best score
   score = 0
-  hiscore = 0
+  hiscore = HighScore.load()
   playerGotNewHighScore = false
   
   whale.load()
@@ -138,6 +139,7 @@ local function leaveRunningState()
   if score == hiscore then
     playerGotNewHighScore = true
     soundEffects.fanfare:play()
+    HighScore.save(hiscore)
   end
 
   score = 0
