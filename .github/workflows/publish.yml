@@ -33,6 +33,9 @@ jobs:
           mkdir -p files/love
           gh release download "$tag" --dir files --pattern Downhill-Willy-macos.zip --pattern Downhill-Willy-win64.zip
           gh release download "$tag" --dir files/love --pattern Downhill-Willy.love
+          # butler can't compare a zip file with the previous upload
+          unzip -q files/Downhill-Willy-macos.zip -d files/macos
+          unzip -q files/Downhill-Willy-win64.zip -d files/win64
 
       - name: Get butler, the itch.io upload tool
         env:
@@ -48,15 +51,15 @@ jobs:
       - name: Show what would be uploaded
         if: github.event_name == 'pull_request'
         run: |
-          butler/butler push --dry-run files/Downhill-Willy-macos.zip happystinson/downhill-willy:osx
-          butler/butler push --dry-run files/Downhill-Willy-win64.zip happystinson/downhill-willy:windows
-          butler/butler push --dry-run files/love happystinson/downhill-willy:love
+          butler/butler push --dry-run files/macos happystinson/downhill-willy:osx
+          butler/butler push --dry-run files/win64 happystinson/downhill-willy:win-64
+          butler/butler push --dry-run files/love happystinson/downhill-willy:win-linux-osx
 
       - name: Publish to itch.io
         if: github.event_name != 'pull_request'
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
-          butler/butler push --if-changed --userversion "$GAME_VERSION" files/Downhill-Willy-macos.zip happystinson/downhill-willy:osx
-          butler/butler push --if-changed --userversion "$GAME_VERSION" files/Downhill-Willy-win64.zip happystinson/downhill-willy:windows
-          butler/butler push --if-changed --userversion "$GAME_VERSION" files/love happystinson/downhill-willy:love
+          butler/butler push --if-changed --userversion "$GAME_VERSION" files/macos happystinson/downhill-willy:osx
+          butler/butler push --if-changed --userversion "$GAME_VERSION" files/win64 happystinson/downhill-willy:win-64
+          butler/butler push --if-changed --userversion "$GAME_VERSION" files/love happystinson/downhill-willy:win-linux-osx
